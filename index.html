@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>NeuroCortex × LLM — Interactive Cognitive Neuroscience Foundations</title>
-  <meta name="description" content="Distilled, interactive cognitive & systems neuroscience curriculum synthesized from Bear et al. and Gazzaniga et al., built as a bridge to mechanistic LLM cognition and sparse neuro-inspired AI." />
+  <meta name="description" content="Thorough, beginner-friendly yet deep interactive cognitive & systems neuroscience curriculum synthesized from Bear et al. and Gazzaniga et al., built as a bridge to LLM cognition and sparse neuro-inspired AI." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
@@ -31,7 +31,7 @@
 
       <nav class="nav-tabs" role="tablist" aria-label="Main sections">
         <button class="nav-tab active" data-view="overview" role="tab">Overview</button>
-        <button class="nav-tab" data-view="curriculum" role="tab">12-Module Curriculum</button>
+        <button class="nav-tab" data-view="curriculum" role="tab">12-Module Deep Dive</button>
         <button class="nav-tab" data-view="atlas" role="tab">Brain × LLM Atlas</button>
         <button class="nav-tab" data-view="labs" role="tab">Interactive Labs</button>
         <button class="nav-tab" data-view="cases" role="tab">Clinical Cases</button>
@@ -66,7 +66,7 @@
     <div class="search-modal" role="dialog" aria-modal="true" aria-label="Search concepts and modules">
       <div class="search-modal-header">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
-        <input type="text" id="searchInput" placeholder="Search modules, brain regions, neurotransmitters, clinical cases, LLM concepts..." autocomplete="off" />
+        <input type="text" id="searchInput" placeholder="Search modules, circuits, neurotransmitters, clinical cases, LLM concepts..." autocomplete="off" />
         <button class="modal-close" id="closeSearchBtn">Esc</button>
       </div>
       <div class="search-results" id="searchResults"></div>
@@ -77,7 +77,7 @@
   <footer class="site-footer">
     <div class="footer-inner">
       <div>
-        <strong>NeuroCortex × LLM</strong> — Distilled Foundations for Bidirectional Neuro-Mechanistic AI
+        <strong>NeuroCortex × LLM</strong> — Beginner-to-Deep Foundations for Bidirectional Neuro-Mechanistic AI
       </div>
       <div class="footer-sources">
         Synthesized from <em>Bear, Connors &amp; Paradiso (3rd Ed.)</em> &amp; <em>Gazzaniga, Ivry &amp; Mangun (5th Ed.)</em> + Modern NeuroAI Bridges
@@ -85,9 +85,12 @@
     </div>
   </footer>
 
-  <!-- Data & Application Scripts (Zero-build static ES/classic architecture for instant GitHub Pages hosting) -->
-  <script src="data/curriculum_part1.js"></script>
-  <script src="data/curriculum_part2.js"></script>
+  <!-- Modular Data & Application Scripts (Zero-build static architecture for GitHub Pages) -->
+  <script src="data/tracks_meta.js"></script>
+  <script src="data/track1_modules.js"></script>
+  <script src="data/track2_modules.js"></script>
+  <script src="data/track3_modules.js"></script>
+  <script src="data/track4_modules.js"></script>
   <script src="data/atlas_and_cases.js"></script>
   <script src="simulators.js"></script>
   <script src="app.js"></script>

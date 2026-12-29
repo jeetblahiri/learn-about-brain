@@ -150,9 +150,9 @@
               </div>
             </div>
             <div class="stat-grid">
-              <div class="stat-box"><div class="stat-num">12</div><div class="stat-label">Modules</div></div>
+              <div class="stat-box"><div class="stat-num">12</div><div class="stat-label">Deep Modules</div></div>
+              <div class="stat-box"><div class="stat-num">48</div><div class="stat-label">Self-Test Qs</div></div>
               <div class="stat-box"><div class="stat-num">4</div><div class="stat-label">Live Labs</div></div>
-              <div class="stat-box"><div class="stat-num">42</div><div class="stat-label">Key Terms</div></div>
             </div>
           </div>
         </div>
@@ -225,6 +225,92 @@
       `;
     }).join('');
 
+    const pathwayHtml = mod.pathwayDiagram ? `
+      <div class="pathway-diagram" id="sec-diagram">
+        <div class="pathway-title">⚡ Visual Circuit &amp; Signal Flow · ${mod.pathwayDiagram.title}</div>
+        <div class="pathway-flow">
+          ${mod.pathwayDiagram.nodes.map((n, ni) => `
+            <div class="pathway-node accent-${n.color || 'indigo'}">
+              <div class="pathway-node-tag">${n.tag}</div>
+              <strong>${n.title}</strong>
+              <span>${n.sub}</span>
+            </div>
+            ${ni < mod.pathwayDiagram.nodes.length - 1 ? `<div class="pathway-arrow" aria-hidden="true">→</div>` : ''}
+          `).join('')}
+        </div>
+        <p class="pathway-caption">${mod.pathwayDiagram.caption}</p>
+      </div>
+    ` : '';
+
+    const intuitionHtml = mod.intuition ? `
+      <section class="intuition-card" id="sec-intuition">
+        <div class="intuition-label">💡 Beginner-First Intuition (Start Here Before Any Jargon)</div>
+        <h3>${mod.intuition.heading}</h3>
+        ${mod.intuition.paragraphs.map(p => `<p>${p.replace(/\n/g, '<br>')}</p>`).join('')}
+      </section>
+    ` : '';
+
+    const stepsHtml = mod.mechanismSteps ? `
+      <section class="lesson-section" id="sec-steps">
+        <h2>2. Step-by-Step Mechanism: How It Actually Works</h2>
+        <div class="mech-steps">
+          ${mod.mechanismSteps.map((s, si) => `
+            <div class="mech-step">
+              <div class="mech-step-num">0${si + 1}</div>
+              <div>
+                <h4>${s.title}</h4>
+                <p>${s.body}</p>
+              </div>
+            </div>
+          `).join('')}
+        </div>
+        ${pathwayHtml}
+      </section>
+    ` : '';
+
+    const workedHtml = mod.workedExample ? `
+      <section class="worked-example" id="sec-worked">
+        <div class="worked-example-tag">🔬 Worked Real-World Walkthrough</div>
+        <h3>${mod.workedExample.title}</h3>
+        <p style="margin:0;font-size:0.9rem;color:var(--text-secondary)">${mod.workedExample.intro}</p>
+        <div class="worked-timeline">
+          ${mod.workedExample.beats.map(b => `
+            <div class="worked-beat">
+              <div class="worked-beat-time">${b.time}</div>
+              <div>${b.text}</div>
+            </div>
+          `).join('')}
+        </div>
+      </section>
+    ` : '';
+
+    const mythsHtml = mod.misconceptions ? `
+      <section class="lesson-section" id="sec-myths">
+        <h2>4. Common Misconceptions (Myth vs. Reality)</h2>
+        <div class="myth-grid">
+          ${mod.misconceptions.map(m => `
+            <div class="myth-card">
+              <div class="myth-bad">✗ ${m.myth}</div>
+              <div class="myth-good"><strong>✓</strong> ${m.reality}</div>
+            </div>
+          `).join('')}
+        </div>
+      </section>
+    ` : '';
+
+    const rigorHtml = mod.goingDeeper ? `
+      <details class="rigor-details" id="sec-rigor">
+        <summary>
+          <span>📐 ${mod.goingDeeper.title}</span>
+          <span style="font-size:0.74rem;opacity:0.8">Click to expand / collapse ▾</span>
+        </summary>
+        <div class="rigor-body">
+          ${mod.goingDeeper.paragraphs.map(p => `<p>${p}</p>`).join('')}
+          ${mod.goingDeeper.formula ? `<div class="formula-block">${mod.goingDeeper.formula}</div>` : ''}
+        </div>
+      </details>
+    ` : '';
+
     root.innerHTML = `
       <div class="curriculum-layout">
         <aside class="curriculum-sidebar" aria-label="Curriculum Modules">
@@ -234,7 +320,7 @@
         <article class="lesson-article">
           <header class="lesson-header">
             <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:0.6rem;margin-bottom:0.65rem">
-              <span class="module-num badge-${mod.color}">Module ${mod.number} · ${mod.readTime}</span>
+              <span class="module-num badge-${mod.color}">Module ${mod.number} · ${mod.readTime} deep dive</span>
               <button class="btn ${isDone ? 'btn-accent' : 'btn-secondary'} btn-sm" id="toggleCompleteBtn">
                 ${isDone ? '✓ Marked as Mastered' : 'Mark Module Mastered'}
               </button>
@@ -244,12 +330,27 @@
             <div class="citation-bar">
               ${mod.citations.map(c => `<span class="cite-chip">📖 ${c}</span>`).join('')}
             </div>
-            ${mod.labLink ? `<div style="margin-top:1rem"><button class="btn btn-primary btn-sm" id="launchModLab">Open Companion Interactive Lab →</button></div>` : ''}
-            ${mod.atlasLink ? `<div style="margin-top:1rem"><button class="btn btn-primary btn-sm" id="launchModAtlas">Explore Interactive Brain × LLM Atlas →</button></div>` : ''}
+            <div style="margin-top:0.95rem;display:flex;flex-wrap:wrap;gap:0.55rem">
+              ${mod.labLink ? `<button class="btn btn-primary btn-sm" id="launchModLab">Open Companion Interactive Lab →</button>` : ''}
+              ${mod.atlasLink ? `<button class="btn btn-primary btn-sm" id="launchModAtlas">Explore Interactive Brain × LLM Atlas →</button>` : ''}
+            </div>
+            <div class="lesson-toc" aria-label="Jump to section">
+              <a class="toc-pill" href="#sec-intuition">Intuition</a>
+              <a class="toc-pill" href="#sec-core">Core Pillars</a>
+              <a class="toc-pill" href="#sec-steps">Step-by-Step &amp; Circuit</a>
+              <a class="toc-pill" href="#sec-worked">Worked Example</a>
+              <a class="toc-pill" href="#sec-myths">Myth vs. Reality</a>
+              <a class="toc-pill" href="#sec-deep">Comparative Table</a>
+              <a class="toc-pill" href="#sec-rigor">Quantitative Rigor</a>
+              <a class="toc-pill" href="#sec-bridge">LLM Bridge</a>
+              <a class="toc-pill" href="#sec-quiz">Self-Test (${mod.quiz.length} Qs)</a>
+            </div>
           </header>
 
-          <section class="lesson-section">
-            <h2>1. Core Principles (Essential Foundations)</h2>
+          ${intuitionHtml}
+
+          <section class="lesson-section" id="sec-core">
+            <h2>1. Core Pillars (Essential Foundations Explained Clearly)</h2>
             <div class="concept-grid">
               ${mod.coreIdeas.map(c => `
                 <div class="concept-box">
@@ -260,8 +361,14 @@
             </div>
           </section>
 
-          <section class="lesson-section">
-            <h2>2. Deep Dive: ${mod.deepDive.heading}</h2>
+          ${stepsHtml}
+
+          ${workedHtml}
+
+          ${mythsHtml}
+
+          <section class="lesson-section" id="sec-deep">
+            <h2>5. Deep Synthesis: ${mod.deepDive.heading}</h2>
             ${mod.deepDive.paragraphs.map(p => `<p style="color:var(--text-secondary)">${p}</p>`).join('')}
             <div class="data-table-wrap">
               <table class="data-table">
@@ -273,9 +380,10 @@
                 </tbody>
               </table>
             </div>
+            ${rigorHtml}
           </section>
 
-          <section class="llm-bridge-box">
+          <section class="llm-bridge-box" id="sec-bridge">
             <div class="llm-bridge-title">⚡ Bidirectional Bridge: Neuroscience ↔ LLM Cognition</div>
             <div class="llm-bridge-grid">
               <div class="bridge-col">
@@ -294,17 +402,17 @@
           </section>
 
           <section class="lesson-section">
-            <h2>3. High-Yield Takeaways</h2>
+            <h2>6. High-Yield Mastery Anchors</h2>
             <ul class="takeaway-list">
               ${mod.takeaways.map((t, i) => `<li><span class="takeaway-bullet">0${i + 1}</span><span>${t}</span></li>`).join('')}
             </ul>
           </section>
 
-          <section class="quiz-card">
+          <section class="quiz-card" id="sec-quiz">
             <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:0.5rem">
               <div>
-                <div class="eyebrow" style="margin-bottom:0.15rem">Mastery Check</div>
-                <h2 style="font-family:var(--font-serif);font-size:1.5rem;margin:0;font-weight:400">Concept &amp; LLM-Bridge Self-Test</h2>
+                <div class="eyebrow" style="margin-bottom:0.15rem">Mastery Check (${mod.quiz.length} Questions)</div>
+                <h2 style="font-family:var(--font-serif);font-size:1.5rem;margin:0;font-weight:400">Concept, Clinical &amp; LLM-Bridge Self-Test</h2>
               </div>
               <button class="btn btn-secondary btn-sm" id="resetQuizBtn">Reset Quiz</button>
             </div>
@@ -634,7 +742,14 @@
     const hits = [];
 
     window.NEURO_MODULES.forEach(m => {
-      const hay = (m.title + ' ' + m.summary + ' ' + m.coreIdeas.map(c => c.title + ' ' + c.body).join(' ')).toLowerCase();
+      const hay = [
+        m.title, m.summary,
+        m.intuition ? m.intuition.heading + ' ' + m.intuition.paragraphs.join(' ') : '',
+        m.coreIdeas.map(c => c.title + ' ' + c.body).join(' '),
+        (m.mechanismSteps || []).map(s => s.title + ' ' + s.body).join(' '),
+        m.workedExample ? m.workedExample.title + ' ' + m.workedExample.beats.map(b => b.text).join(' ') : '',
+        (m.misconceptions || []).map(x => x.myth + ' ' + x.reality).join(' ')
+      ].join(' ').toLowerCase();
       if (!q || hay.includes(q)) {
         hits.push({ type: `Module ${m.number}`, title: m.title, sub: m.summary, action: () => setView('curriculum', { moduleId: m.id }) });
       }
