@@ -73,6 +73,18 @@
     </div>
   </div>
 
+  <!-- Figure Zoom Lightbox Modal -->
+  <div class="modal-backdrop" id="figureModal" hidden>
+    <div class="figure-lightbox" role="dialog" aria-modal="true" aria-label="Expanded figure view">
+      <div class="figure-lightbox-bar">
+        <div id="figureModalTitle" style="font-weight:700;font-size:0.96rem"></div>
+        <button class="modal-close" id="closeFigureBtn">Close (Esc)</button>
+      </div>
+      <div class="figure-lightbox-body" id="figureModalBody"></div>
+      <div class="figure-lightbox-cap" id="figureModalCap"></div>
+    </div>
+  </div>
+
   <!-- Footer -->
   <footer class="site-footer">
     <div class="footer-inner">
@@ -92,6 +104,8 @@
   <script src="data/track3_modules.js"></script>
   <script src="data/track4_modules.js"></script>
   <script src="data/atlas_and_cases.js"></script>
+  <script src="figures_part1.js"></script>
+  <script src="figures_part2.js"></script>
   <script src="simulators.js"></script>
   <script src="app.js"></script>
 </body>

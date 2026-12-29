@@ -151,8 +151,8 @@
             </div>
             <div class="stat-grid">
               <div class="stat-box"><div class="stat-num">12</div><div class="stat-label">Deep Modules</div></div>
-              <div class="stat-box"><div class="stat-num">48</div><div class="stat-label">Self-Test Qs</div></div>
-              <div class="stat-box"><div class="stat-num">4</div><div class="stat-label">Live Labs</div></div>
+              <div class="stat-box"><div class="stat-num">24</div><div class="stat-label">Figures</div></div>
+              <div class="stat-box"><div class="stat-num">48</div><div class="stat-label">Quiz Qs</div></div>
             </div>
           </div>
         </div>
@@ -224,6 +224,29 @@
         </div>
       `;
     }).join('');
+
+    const renderFigurePlate = (fig, figId) => {
+      if (!fig) return '';
+      return `
+        <figure class="figure-plate" id="${figId}">
+          <div class="figure-header">
+            <div class="figure-header-left">
+              <span class="figure-num">${fig.num}</span>
+              <span class="figure-title">${fig.title}</span>
+            </div>
+            <button class="figure-zoom-btn" data-zoom-fig="${mod.id}:${figId === 'sec-fig1' ? 'fig1' : 'fig2'}">⤢ Expand Figure</button>
+          </div>
+          <div class="figure-canvas" data-zoom-fig="${mod.id}:${figId === 'sec-fig1' ? 'fig1' : 'fig2'}">
+            ${fig.svg}
+          </div>
+          <figcaption class="figure-caption"><strong>${fig.num}:</strong> ${fig.caption}</figcaption>
+        </figure>
+      `;
+    };
+
+    const modFigs = (window.NEURO_FIGURES && window.NEURO_FIGURES[mod.id]) || {};
+    const fig1Html = renderFigurePlate(modFigs.fig1, 'sec-fig1');
+    const fig2Html = renderFigurePlate(modFigs.fig2, 'sec-fig2');
 
     const pathwayHtml = mod.pathwayDiagram ? `
       <div class="pathway-diagram" id="sec-diagram">
@@ -336,18 +359,20 @@
             </div>
             <div class="lesson-toc" aria-label="Jump to section">
               <a class="toc-pill" href="#sec-intuition">Intuition</a>
+              <a class="toc-pill" href="#sec-fig1">Figure 1</a>
               <a class="toc-pill" href="#sec-core">Core Pillars</a>
-              <a class="toc-pill" href="#sec-steps">Step-by-Step &amp; Circuit</a>
+              <a class="toc-pill" href="#sec-steps">Mechanism &amp; Fig 2</a>
               <a class="toc-pill" href="#sec-worked">Worked Example</a>
               <a class="toc-pill" href="#sec-myths">Myth vs. Reality</a>
-              <a class="toc-pill" href="#sec-deep">Comparative Table</a>
-              <a class="toc-pill" href="#sec-rigor">Quantitative Rigor</a>
+              <a class="toc-pill" href="#sec-deep">Table &amp; Rigor</a>
               <a class="toc-pill" href="#sec-bridge">LLM Bridge</a>
-              <a class="toc-pill" href="#sec-quiz">Self-Test (${mod.quiz.length} Qs)</a>
+              <a class="toc-pill" href="#sec-quiz">Quiz (${mod.quiz.length})</a>
             </div>
           </header>
 
           ${intuitionHtml}
+
+          ${fig1Html}
 
           <section class="lesson-section" id="sec-core">
             <h2>1. Core Pillars (Essential Foundations Explained Clearly)</h2>
@@ -362,6 +387,8 @@
           </section>
 
           ${stepsHtml}
+
+          ${fig2Html}
 
           ${workedHtml}
 
@@ -450,6 +477,12 @@
     if (mod.atlasLink) {
       root.querySelector('#launchModAtlas').onclick = () => setView('atlas');
     }
+    root.querySelectorAll('[data-zoom-fig]').forEach(el => {
+      el.addEventListener('click', () => {
+        const [mId, fKey] = el.dataset.zoomFig.split(':');
+        openFigureModal(mId, fKey);
+      });
+    });
     root.querySelectorAll('[data-quiz]').forEach(btn => {
       btn.addEventListener('click', () => {
         state.quizAnswers[btn.dataset.quiz] = parseInt(btn.dataset.opt, 10);
@@ -510,30 +543,27 @@
             <button class="filter-pill ${state.atlasFilter === 'absent' ? 'active' : ''}" data-f="absent">● Absent / Core Gap</button>
           </div>
 
-          <!-- Clean Stylized Anatomical Cross-Section SVG (Left Lateral + Deep Subcortical Silhouettes) -->
-          <svg class="brain-svg" viewBox="0 0 560 365" aria-label="Interactive Human Brain Atlas">
-            <defs>
-              <linearGradient id="cortexFill" x1="0" y1="0" x2="1" y2="1">
-                <stop offset="0%" stop-color="var(--soft-indigo)"/>
-                <stop offset="55%" stop-color="var(--bg-subtle)"/>
-                <stop offset="100%" stop-color="var(--soft-rose)"/>
-              </linearGradient>
-            </defs>
+          <!-- Clean Stylized Anatomical Cross-Section SVG (Left Lateral + Lobe Color Zones + Subcortical Silhouettes) -->
+          <svg class="brain-svg" viewBox="0 0 560 375" aria-label="Interactive Human Brain Atlas">
+            <!-- Color-coded Lobe Backgrounds -->
+            <path d="M 95 210 C 72 160, 92 91, 158 63 C 198 46, 240 41, 278 49 L 240 181 L 164 213 C 124 223, 102 229, 95 210 Z"
+                  fill="var(--soft-indigo)" stroke="var(--border-strong)" stroke-width="1.6"/>
+            <path d="M 278 49 C 326 49, 376 63, 412 89 L 382 189 L 240 181 Z"
+                  fill="var(--soft-amber)" stroke="var(--border-strong)" stroke-width="1.6"/>
+            <path d="M 412 89 C 464 119, 494 161, 486 207 C 478 243, 442 257, 396 251 L 382 189 Z"
+                  fill="var(--soft-rose)" stroke="var(--border-strong)" stroke-width="1.6"/>
+            <path d="M 164 213 L 240 181 L 382 189 L 396 251 C 350 253, 290 261, 224 259 C 186 255, 166 241, 164 213 Z"
+                  fill="var(--soft-teal)" stroke="var(--border-strong)" stroke-width="1.6"/>
 
-            <!-- Outer Cerebral Silhouette -->
-            <path d="M 92 215
-                     C 72 162, 95 92, 162 64
-                     C 228 36, 326 38, 398 72
-                     C 462 102, 496 154, 488 208
-                     C 482 246, 442 260, 394 252
-                     C 365 247, 336 254, 302 256
-                     C 256 262, 200 264, 162 248
-                     C 122 234, 102 238, 92 215 Z"
-                  fill="url(#cortexFill)" stroke="var(--border-strong)" stroke-width="2.2"/>
+            <!-- Subtle Lobe Watermark Names -->
+            <text x="122" y="88" font-size="9" font-weight="700" font-family="var(--font-mono)" fill="var(--accent-indigo)" opacity="0.65">FRONTAL</text>
+            <text x="304" y="72" font-size="9" font-weight="700" font-family="var(--font-mono)" fill="var(--accent-amber)" opacity="0.65">PARIETAL</text>
+            <text x="430" y="138" font-size="9" font-weight="700" font-family="var(--font-mono)" fill="var(--accent-rose)" opacity="0.65">OCCIPITAL</text>
+            <text x="184" y="250" font-size="9" font-weight="700" font-family="var(--font-mono)" fill="var(--accent-teal)" opacity="0.65">TEMPORAL</text>
 
             <!-- Major Sulci Landmarks (Central & Lateral/Sylvian Fissures) -->
-            <path d="M 278 52 C 268 95, 252 135, 236 168" fill="none" stroke="var(--border-strong)" stroke-width="1.6" stroke-dasharray="4 3"/>
-            <path d="M 164 208 C 218 200, 278 192, 344 176" fill="none" stroke="var(--border-strong)" stroke-width="1.6" stroke-dasharray="4 3"/>
+            <path d="M 278 49 C 266 95, 252 139, 240 181" fill="none" stroke="var(--text-primary)" stroke-width="2" stroke-dasharray="4 3" opacity="0.5"/>
+            <path d="M 164 213 C 216 201, 286 189, 368 187" fill="none" stroke="var(--text-primary)" stroke-width="2" stroke-dasharray="4 3" opacity="0.5"/>
 
             <!-- Subcortical Translucent Silhouettes (Corpus Callosum / Thalamus / BG / Hippocampus) -->
             <path d="M 192 152 C 232 128, 310 130, 342 158 C 330 166, 294 150, 245 152 C 218 153, 200 162, 192 152 Z"
@@ -551,8 +581,8 @@
                   fill="var(--soft-violet)" stroke="var(--border-strong)" stroke-width="2"/>
 
             <!-- Orientation Labels -->
-            <text x="58" y="346" font-size="10.5" font-family="var(--font-mono)" fill="var(--text-muted)">← ANTERIOR (Frontal / Rostral)</text>
-            <text x="368" y="346" font-size="10.5" font-family="var(--font-mono)" fill="var(--text-muted)">POSTERIOR (Occipital) →</text>
+            <text x="58" y="362" font-size="10.2" font-family="var(--font-mono)" fill="var(--text-muted)">← ANTERIOR (Rostral / Front)</text>
+            <text x="358" y="362" font-size="10.2" font-family="var(--font-mono)" fill="var(--text-muted)">POSTERIOR (Caudal / Back) →</text>
 
             <!-- Interactive Hotspots -->
             ${hotspotsSvg}
@@ -722,6 +752,22 @@
   }
 
   // ------------------------------------------------------------------------
+  // FIGURE LIGHTBOX MODAL
+  // ------------------------------------------------------------------------
+  function openFigureModal(modId, figKey) {
+    const fig = window.NEURO_FIGURES && window.NEURO_FIGURES[modId] && window.NEURO_FIGURES[modId][figKey];
+    if (!fig) return;
+    document.getElementById('figureModalTitle').textContent = `${fig.num} — ${fig.title}`;
+    document.getElementById('figureModalBody').innerHTML = fig.svg;
+    document.getElementById('figureModalCap').textContent = fig.caption;
+    document.getElementById('figureModal').hidden = false;
+  }
+
+  function closeFigureModal() {
+    document.getElementById('figureModal').hidden = true;
+  }
+
+  // ------------------------------------------------------------------------
   // GLOBAL SEARCH MODAL (Cmd+K / /)
   // ------------------------------------------------------------------------
   function openSearch() {
@@ -849,6 +895,10 @@
     document.getElementById('searchModal').addEventListener('click', e => {
       if (e.target.id === 'searchModal') closeSearch();
     });
+    document.getElementById('closeFigureBtn').onclick = closeFigureModal;
+    document.getElementById('figureModal').addEventListener('click', e => {
+      if (e.target.id === 'figureModal') closeFigureModal();
+    });
     document.getElementById('searchInput').addEventListener('input', e => renderSearchResults(e.target.value));
 
     document.addEventListener('keydown', e => {
@@ -857,6 +907,7 @@
         openSearch();
       } else if (e.key === 'Escape') {
         closeSearch();
+        closeFigureModal();
       }
     });
 

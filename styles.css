@@ -1043,6 +1043,115 @@ body {
   overflow-x: auto;
 }
 
+/* Textbook Figure Plates & Lightbox */
+.figure-plate {
+  margin: 1.5rem 0 1.8rem;
+  background: var(--bg-subtle);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  box-shadow: var(--shadow-sm);
+}
+.figure-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.72rem 1.1rem;
+  border-bottom: 1px solid var(--border-subtle);
+  background: var(--bg-surface);
+  flex-wrap: wrap;
+}
+.figure-header-left {
+  display: flex;
+  align-items: baseline;
+  gap: 0.55rem;
+  flex-wrap: wrap;
+}
+.figure-num {
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  font-weight: 700;
+  color: var(--accent-indigo);
+  background: var(--soft-indigo);
+  padding: 0.16rem 0.52rem;
+  border-radius: 6px;
+}
+.figure-title {
+  font-size: 0.92rem;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+.figure-zoom-btn {
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-subtle);
+  color: var(--text-secondary);
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  padding: 0.24rem 0.6rem;
+  border-radius: 999px;
+  cursor: pointer;
+}
+.figure-zoom-btn:hover {
+  border-color: var(--accent-indigo);
+  color: var(--accent-indigo);
+}
+.figure-canvas {
+  padding: 0.9rem;
+  cursor: zoom-in;
+  background: var(--bg-subtle);
+}
+.figure-canvas svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 8px;
+}
+.figure-caption {
+  padding: 0.75rem 1.1rem 0.9rem;
+  font-size: 0.84rem;
+  color: var(--text-secondary);
+  border-top: 1px solid var(--border-subtle);
+  background: var(--bg-surface);
+  margin: 0;
+}
+
+.figure-lightbox {
+  width: min(1040px, 95vw);
+  max-height: 90vh;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-lg);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+.figure-lightbox-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.85rem 1.2rem;
+  border-bottom: 1px solid var(--border-subtle);
+}
+.figure-lightbox-body {
+  padding: 1rem;
+  overflow: auto;
+  background: var(--bg-subtle);
+}
+.figure-lightbox-body svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+.figure-lightbox-cap {
+  padding: 0.85rem 1.2rem;
+  font-size: 0.88rem;
+  color: var(--text-secondary);
+  border-top: 1px solid var(--border-subtle);
+}
+
 code {
   font-family: var(--font-mono);
   font-size: 0.84em;

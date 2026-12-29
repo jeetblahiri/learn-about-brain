@@ -6,7 +6,7 @@ An interactive, distilled foundation in **cognitive and systems neuroscience** s
 
 ## What's Inside
 
-- **12 Beginner-to-Deep Modules (4 Tracks):** Every module walks progressively from a plain-English beginner intuition primer → 6 core foundations → 5-step causal mechanism + inline visual circuit diagram → worked real-world walkthrough → myth-vs-reality cards → comparative table + expandable quantitative rigor drawer → Neuroscience ↔ LLM Bridge → 4-question self-test.
+- **12 Beginner-to-Deep Modules (4 Tracks) + 24 Labeled Textbook Figures:** Every module pairs plain-English intuition primers, 6 core foundations, 5-step causal walkthroughs, worked real-world examples, myth-vs-reality cards, quantitative rigor drawers, and **2 bespoke, expandable anatomical/biophysical SVG figures** (neurons, action potential waveform, lobes & directional compass, 6-layer cortical column, double dissociation, Dorsal/Ventral visual & attention streams, Basal Ganglia Go/NoGo/Stop, Cerebellar sparse expansion, Hippocampal trisynaptic loop, NMDA coincidence gate, STDP curve, 4 diffuse neuromodulators, N400/P600 ERPs, PFC hierarchy, XOR Mixed Selectivity, Split-Brain Interpreter, and Triple-Network switch).
 - **Interactive Brain × LLM Comparative Atlas:** Clickable anatomical SVG across 12 cortical and subcortical hubs, filterable by LLM replication fidelity (*High*, *Partial*, *Absent*).
 - **4 Live Interactive Computational Labs:**
   1. Two-Compartment Dendritic Coincidence & k-WTA Sparsity Simulator
